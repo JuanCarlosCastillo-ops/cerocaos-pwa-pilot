@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Hoy · CeroCaos{% endblock %}
+{% block content %}
+<section class="mobile-page">
+  <div class="title-row sticky-title">
+    <div>
+      <p class="eyebrow">{{ user.display_name }} · {{ user.currency }}</p>
+      <h1 class="page-title">Tu día: {{ payload.status|capitalize }}</h1>
+    </div>
+    <a class="button primary small" href="/chat?user_id={{ user.user_id }}">Chat</a>
+  </div>
+
+  <div class="grid cards-mobile">
+    <article class="metric paper"><span>Dinero</span><strong>{{ payload.money.currency }} {{ "%.2f"|format(payload.money.available_month) }}</strong><small>saldo registrado</small></article>
+    <article class="metric paper"><span>Gastos</span><strong>{{ payload.money.currency }} {{ "%.2f"|format(payload.money.expenses_month) }}</strong><small>{{ payload.money.budget_used_pct }}% del presupuesto</small></article>
+    <article class="metric paper"><span>Pendientes</span><strong>{{ payload.life.tasks_count }}</strong><small>tareas activas</small></article>
+    <article class="metric paper"><span>Recordatorios</span><strong>{{ payload.life.reminders_count }}</strong><small>cosas por no olvidar</small></article>
+  </div>
+
+  <article class="card paper">
+    <h2>Resumen semanal</h2>
+    <p>{{ summary }}</p>
+    <div class="progress"><span style="width: {{ [payload.money.budget_used_pct, 100]|min }}%"></span></div>
+  </article>
+
+  <article class="card paper recommendations">
+    <h2>Recomendaciones</h2>
+    <ul class="recommendation-list">
+      {% for rec in payload.recommendations %}
+        <li><strong>{{ rec.title }}</strong><span>{{ rec.body }}</span></li>
+      {% endfor %}
+    </ul>
+  </article>
+
+  <div class="grid two">
+    <article class="card paper">
+      <h2>Pendientes</h2>
+      {% if payload.life.pending_tasks %}
+        <ul class="clean-list">{% for task in payload.life.pending_tasks %}<li><span>{{ task.title }}</span><small>{{ task.kind }}{% if task.due_hint %} · {{ task.due_hint }}{% endif %}</small></li>{% endfor %}</ul>
+      {% else %}<p class="muted">No hay pendientes activos.</p>{% endif %}
+    </article>
+    <article class="card paper">
+      <h2>Notas</h2>
+      {% if payload.life.recent_notes %}
+        <ul class="clean-list">{% for note in payload.life.recent_notes %}<li><span>{{ note.title }}</span><small>nota</small></li>{% endfor %}</ul>
+      {% else %}<p class="muted">Aún no hay notas guardadas.</p>{% endif %}
+    </article>
+  </div>
+
+  <div class="actions">
+    <a class="button primary" href="/feedback?user_id={{ user.user_id }}">Dejar feedback</a>
+    <a class="button" href="/upgrade?user_id={{ user.user_id }}">¿Pagarías por esto?</a>
+  </div>
+</section>
+{% endblock %}

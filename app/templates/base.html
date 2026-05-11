@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#efe2c8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CeroCaos">
+  <title>{% block title %}CeroCaos{% endblock %}</title>
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">CC</span>
+      <span>CeroCaos</span>
+    </a>
+    <nav class="topnav">
+      <a href="/onboarding">Empezar</a>
+      <a href="/chat">Chat</a>
+      <a href="/dashboard">Hoy</a>
+      <a href="/pilot">Piloto</a>
+    </nav>
+  </header>
+  <main class="app-shell">
+    {% block content %}{% endblock %}
+  </main>
+  <button id="installPwa" class="install-chip" hidden>Instalar app</button>
+  <script src="/static/app.js"></script>
+</body>
+</html>

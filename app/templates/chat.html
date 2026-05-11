@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Chat · CeroCaos{% endblock %}
+{% block content %}
+<section class="chat-screen" data-user-id="{{ user.user_id }}">
+  <div class="chat-header paper">
+    <div>
+      <p class="eyebrow">{{ user.display_name }} · {{ user.currency }}</p>
+      <h1>CeroCaos</h1>
+      <p class="muted">{{ user.main_goal }} · prefiere {{ user.preferred_input }}</p>
+    </div>
+    <a class="button small" href="/dashboard?user_id={{ user.user_id }}">Hoy</a>
+  </div>
+
+  <div id="voiceStatus" class="voice-status" hidden></div>
+
+  <div id="chatList" class="chat-list mobile-chat">
+    {% if not messages %}
+      <div class="empty paper">Prueba: “gasté 12 en comida”, “me pagaron 450”, “recuérdame pagar la luz mañana” o toca 🎙️ y habla.</div>
+    {% endif %}
+    {% for m in messages %}
+      <div class="message user-msg">{% if m.source == 'audio' %}<span class="audio-label">🎙️ Voz</span>{% endif %}{{ m.raw_text }}</div>
+      <div class="message bot-msg"><span class="tag">{{ m.intent }} · {{ "%.0f"|format(m.confidence * 100) }}%</span>{{ m.assistant_reply }}</div>
+    {% endfor %}
+  </div>
+
+  <div class="examples chips">
+    <button data-fill="Gasté 12 dólares en comida">Gasto</button>
+    <button data-fill="Me pagaron 450 del trabajo">Ingreso</button>
+    <button data-fill="Recuérdame pagar la luz mañana">Pago</button>
+    <button data-fill="Mañana tengo que llamar al mecánico">Tarea</button>
+    <button data-fill="Resumen semanal">Resumen</button>
+  </div>
+
+  <form id="chatForm" class="composer paper" method="post" action="/chat">
+    <input type="hidden" name="user_id" value="{{ user.user_id }}">
+    <button id="voiceBtn" class="voice-btn" type="button" aria-label="Hablar">🎙️</button>
+    <input id="chatInput" name="text" placeholder="Escribe o habla..." autocomplete="off" required>
+    <button class="send-btn" type="submit">Enviar</button>
+  </form>
+
+  <div class="bottom-actions">
+    <a href="/feedback?user_id={{ user.user_id }}">Feedback</a>
+    <a href="/upgrade?user_id={{ user.user_id }}">¿Pagarías?</a>
+    <a href="/pilot">Métricas</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Empezar · CeroCaos{% endblock %}
+{% block content %}
+<section class="mobile-page narrow">
+  <div class="card paper onboarding-card">
+    <p class="eyebrow">Primer minuto</p>
+    <h1 class="page-title">Tu libreta inteligente</h1>
+    <p class="muted">Solo lo mínimo. CeroCaos debe sentirse fácil, no como llenar un formulario de banco.</p>
+    <form class="stack-form" method="post" action="/onboarding">
+      <label>¿Cómo te llamas?<input name="display_name" placeholder="Ej: María" required minlength="2"></label>
+      <label>Alias o teléfono<input name="phone_or_alias" placeholder="Ej: maria-demo" required minlength="2"></label>
+      <label>Moneda<input name="currency" value="USD" required></label>
+      <label>¿Qué quieres ordenar primero?
+        <select name="main_goal">
+          {% for goal in allowed_goals %}<option value="{{ goal }}">{{ goal }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>¿Prefieres escribir o hablar?
+        <select name="preferred_input">
+          {% for mode in allowed_input_modes %}<option value="{{ mode }}">{{ mode }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Presupuesto mensual aproximado<input name="monthly_budget" type="number" min="1" step="0.01" value="250"></label>
+      <button class="primary full" type="submit">Crear mi libreta</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

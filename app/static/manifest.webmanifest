@@ -1,0 +1,16 @@
+{
+  "name": "CeroCaos",
+  "short_name": "CeroCaos",
+  "description": "Escribe o habla. CeroCaos ordena tu vida y tu dinero.",
+  "start_url": "/onboarding?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4ead6",
+  "theme_color": "#efe2c8",
+  "categories": ["productivity", "finance", "lifestyle"],
+  "icons": [
+    {"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

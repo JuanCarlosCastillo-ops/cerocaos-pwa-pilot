@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Feedback · CeroCaos{% endblock %}
+{% block content %}
+<section class="mobile-page narrow">
+  <div class="card paper">
+    <p class="eyebrow">{{ user.display_name }}</p>
+    <h1 class="page-title">¿Sirve o no sirve?</h1>
+    <form class="stack-form" method="post" action="/feedback">
+      <input type="hidden" name="user_id" value="{{ user.user_id }}">
+      <label>Utilidad percibida 1–5<input type="number" name="perceived_usefulness" min="1" max="5" value="5" required></label>
+      <label>Facilidad de uso 1–5<input type="number" name="ease_of_use" min="1" max="5" value="5" required></label>
+      <label>¿Lo usarías por WhatsApp?
+        <select name="would_use_whatsapp"><option value="yes">Sí</option><option value="no">No</option></select>
+      </label>
+      <label>¿Pagarías por usar esto en WhatsApp o app?
+        <select name="would_pay_299"><option value="yes">Sí</option><option value="no">No</option></select>
+      </label>
+      <label>¿Qué fue lo más útil?<textarea name="most_useful" rows="3"></textarea></label>
+      <label>¿Qué faltó?<textarea name="missing" rows="3"></textarea></label>
+      <label>¿Qué haría que lo abandones?<textarea name="abandonment_reason" rows="3"></textarea></label>
+      <button class="primary full" type="submit">Guardar feedback</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}¿Pagarías? · CeroCaos{% endblock %}
+{% block content %}
+<section class="mobile-page">
+  <div class="title-row">
+    <div><p class="eyebrow">{{ user.display_name }}</p><h1 class="page-title">Medir intención de pago</h1></div>
+    <a class="button small" href="/dashboard?user_id={{ user.user_id }}">Volver</a>
+  </div>
+  <p class="muted">No hay pagos reales. Cada click mide curiosidad real por pagar antes de meter Stripe/MercadoPago.</p>
+  <div class="grid four">
+    {% for key, plan in plans.items() %}
+    <article class="card paper plan">
+      <h3>{{ plan.name }}</h3>
+      <p class="price">${{ plan.price }}<small>/mes</small></p>
+      <ul>{% for item in plan.features %}<li>{{ item }}</li>{% endfor %}</ul>
+      <form method="post" action="/upgrade">
+        <input type="hidden" name="user_id" value="{{ user.user_id }}">
+        <input type="hidden" name="plan_selected" value="{{ key }}">
+        <input type="hidden" name="source" value="pwa">
+        <button class="primary full" type="submit">Sí me interesa</button>
+      </form>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

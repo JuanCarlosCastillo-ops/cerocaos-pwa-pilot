@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Métricas piloto · CeroCaos{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="title-row">
+    <div><p class="eyebrow">Validación de mercado</p><h1 class="page-title">Panel de piloto</h1></div>
+    <a class="button small" href="/api/pilot/dashboard">JSON</a>
+  </div>
+  <div class="grid four">
+    <article class="metric paper"><span>Usuarios</span><strong>{{ payload.users_total }}</strong></article>
+    <article class="metric paper"><span>Activos hoy</span><strong>{{ payload.active_today }}</strong></article>
+    <article class="metric paper"><span>Activos 7 días</span><strong>{{ payload.active_7d }}</strong></article>
+    <article class="metric paper"><span>Mensajes</span><strong>{{ payload.messages_total }}</strong></article>
+    <article class="metric paper"><span>Voz transcrita</span><strong>{{ payload.audio_transcribed }}</strong></article>
+    <article class="metric paper"><span>Gastos</span><strong>{{ payload.expenses_registered }}</strong></article>
+    <article class="metric paper"><span>Ingresos</span><strong>{{ payload.income_registered }}</strong></article>
+    <article class="metric paper"><span>Tareas</span><strong>{{ payload.tasks_created }}</strong></article>
+    <article class="metric paper"><span>Recordatorios</span><strong>{{ payload.reminders_created }}</strong></article>
+    <article class="metric paper"><span>Notas</span><strong>{{ payload.notes_saved }}</strong></article>
+    <article class="metric paper"><span>Resúmenes</span><strong>{{ payload.summaries_requested }}</strong></article>
+    <article class="metric paper"><span>Dashboard</span><strong>{{ payload.dashboard_opened }}</strong></article>
+    <article class="metric paper"><span>Vuelven día 2+</span><strong>{{ payload.returned_after_day_1 }}</strong></article>
+    <article class="metric paper"><span>5+ mensajes día 1</span><strong>{{ payload.users_5_messages_day1 }}</strong></article>
+    <article class="metric paper"><span>Clicks planes</span><strong>{{ payload.upgrade_clicks }}</strong></article>
+    <article class="metric paper"><span>Feedbacks</span><strong>{{ payload.feedback_count }}</strong></article>
+  </div>
+  <div class="grid three">
+    <article class="card paper"><h2>Utilidad</h2><p class="big-number">{{ payload.feedback_avg_usefulness }}/5</p></article>
+    <article class="card paper"><h2>Facilidad</h2><p class="big-number">{{ payload.feedback_avg_ease }}/5</p></article>
+    <article class="card paper"><h2>Pago</h2><p class="big-number">{{ payload.payment_intent_pct }}%</p><p class="muted">WhatsApp: {{ payload.whatsapp_intent_pct }}%</p></article>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+# CeroCaos Render Blueprint
+# Deploy target: simple FastAPI web service for the public pilot.
+# No Docker, no AWS, no VPS, no WhatsApp official, no real payments.
+#
+# IMPORTANT STORAGE NOTE:
+# - This free blueprint uses local SQLite at data/cerocaos.sqlite3.
+# - On Render Free web services, local files are ephemeral. Pilot data can be lost on restart/redeploy/spin-down.
+# - For a serious 7-day pilot, prefer adding Render Postgres or moving to a paid service with a persistent disk.
+
+services:
+  - type: web
+    name: cerocaos-pwa-pilot
+    env: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: CeroCaos
+      - key: APP_ENV
+        value: production
+      - key: APP_MODE
+        value: pilot
+      - key: DATABASE_PATH
+        value: data/cerocaos.sqlite3
+      - key: DEFAULT_CURRENCY
+        value: USD
+      - key: DEFAULT_USER_ID
+        value: demo-user
+
+# Paid persistent-disk variant, only if you decide to pay for a small service:
+# 1) Change plan above from free to starter or another paid instance type.
+# 2) Add this disk block under the web service:
+#    disk:
+#      name: cerocaos-data
+#      mountPath: /var/data
+#      sizeGB: 1
+# 3) Change DATABASE_PATH to /var/data/cerocaos.sqlite3

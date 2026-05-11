@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}CeroCaos · PWA Market Test{% endblock %}
+{% block content %}
+<section class="hero-vintage">
+  <div class="hero-copy">
+    <p class="eyebrow">PWA Market Test Cutover</p>
+    <h1>Escribe o habla. CeroCaos ordena tu vida y tu dinero.</h1>
+    <p class="lead">Una libreta inteligente en forma de chat: gastos, ingresos, pendientes, recordatorios, notas, resumen y recomendaciones simples.</p>
+    <div class="actions">
+      <a class="button primary" href="/onboarding">Probar en el celular</a>
+      <a class="button ghost" href="/pilot">Ver métricas del piloto</a>
+    </div>
+  </div>
+  <div class="phone-preview notebook-card">
+    <div class="notebook-head">
+      <span>Libreta de hoy</span><span>● ● ●</span>
+    </div>
+    <div class="bubble user">Gasté 12 en comida</div>
+    <div class="bubble bot">Registré gasto de USD 12.00 en comida.</div>
+    <div class="bubble user voice">🎙️ mañana tengo que pagar la luz</div>
+    <div class="bubble bot">Guardé este recordatorio para mañana.</div>
+  </div>
+</section>
+
+<section class="section compact">
+  <div class="grid three">
+    <article class="card paper"><h3>Mobile-first</h3><p>Diseño tipo chat, dedos primero, sin dashboard corporativo pesado.</p></article>
+    <article class="card paper"><h3>Texto o voz</h3><p>Reconocimiento de voz del navegador. La transcripción entra al mismo motor que guarda registros reales.</p></article>
+    <article class="card paper"><h3>Instalable</h3><p>Manifest, iconos y service worker básico para abrirlo como app.</p></article>
+  </div>
+</section>
+
+<section class="section compact">
+  <div class="title-row">
+    <div><p class="eyebrow">Usuarios piloto</p><h2>Acceso rápido</h2></div>
+    <a class="button small" href="/api/users?mode=pilot">JSON</a>
+  </div>
+  {% if pilot_users %}
+    <div class="grid three">
+    {% for user in pilot_users %}
+      <article class="card paper">
+        <h3>{{ user.display_name }}</h3>
+        <p class="muted">{{ user.phone_or_alias }} · {{ user.currency }} · {{ user.main_goal }}</p>
+        <div class="actions tight">
+          <a class="button primary small" href="/chat?user_id={{ user.user_id }}">Abrir chat</a>
+          <a class="button small" href="/dashboard?user_id={{ user.user_id }}">Hoy</a>
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty paper">Aún no hay usuarios piloto. Crea el primero en Onboarding.</div>
+  {% endif %}
+</section>
+{% endblock %}
